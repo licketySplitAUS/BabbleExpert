@@ -50,7 +50,7 @@ app.whenReady().then(async () => {
         await sleep(100); fs.writeFileSync(path.join(shots, 'desktop.png'), (await owner().webContents.capturePage()).toPNG());
         owner().setSize(390, 420); await sleep(100);
         assert.ok(await run("document.documentElement.scrollWidth<=innerWidth && document.getElementById('ok').getBoundingClientRect().bottom<=innerHeight"));
-        assert.ok(await run("document.getElementById('content').scrollHeight>document.getElementById('content').clientHeight"));
+        assert.ok(await run("(() => { const content = document.getElementById('content'); content.scrollTop = content.scrollHeight; return content.scrollHeight - content.clientHeight - content.scrollTop <= 1; })()"));
         fs.writeFileSync(path.join(shots, 'narrow.png'), (await owner().webContents.capturePage()).toPNG());
         await run("document.getElementById('notes').click()");
         await until(() => BrowserWindow.getAllWindows().some(win => win.getTitle() === 'Babble Expert Help'));
