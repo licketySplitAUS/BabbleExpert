@@ -101,6 +101,15 @@ app.whenReady().then(async () => {
       await view.webContents.debugger.sendCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     }
     assert.equal(ctx.settings.data.celebrationAnimations, true, 'animations override reduced motion by default');
+    ctx.patch({ celebrationAudioOff: true }); ctx.hideResources(); ctx.openResource(ctx.experiments.fireworks);
+    const show = ctx.views.res.webContents;
+    await until(() => show.getURL().startsWith(ctx.experiments.fireworks.url + '#fireworks='));
+    assert.deepEqual(await show.executeJavaScript("({ sound: document.querySelector('#sky').dataset.sound, running: document.querySelector('#sky').dataset.running, checked: document.querySelector('#sound').checked })"), { sound: 'muted', running: 'true', checked: false });
+    await show.executeJavaScript("document.querySelector('#play').click()");
+    assert.equal(await show.executeJavaScript("document.querySelector('#sky').dataset.sound"), 'muted');
+    ctx.patch({ celebrationAudioOff: false }); ctx.hideResources(); ctx.openResource(ctx.experiments.fireworks);
+    await until(() => show.getURL().startsWith(ctx.experiments.fireworks.url + '#fireworks='));
+    assert.equal(await show.executeJavaScript("document.querySelector('#sound').checked"), true);
     ctx.patch({ celebrationAnimations: false }); ctx.hideResources(); ctx.openResource(ctx.experiments.fireworks);
     await until(async () => ctx.views.res.webContents.getURL().includes('animation=message'));
     await until(async () => await ctx.views.babble.webContents.executeJavaScript("document.getElementById('babble-expert-fireworks')?.dataset.animation === 'message'"));

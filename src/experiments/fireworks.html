@@ -34,6 +34,7 @@ try {
 candidate = factory(document.getElementById('sky'), {
   ...(['0', '1'].includes(celebrationOptions.get('animations')) ? { reducedMotion: celebrationOptions.get('animations') === '0' } : {}),
   effect: requestedEffect, fireworksFactory: pack?.fireworks || createBabbleFireworks,
+  sound: celebrationOptions.get('sound') !== '0',
   words: pack?.words || savedWords,
   onStart: info => { if (fireworks) announce(info); else starts.push(info); }
 });
@@ -51,7 +52,9 @@ panel.hidden = false;
 document.getElementById('hint').textContent = testing ? 'Click to replay · P to show controls' : 'Click to replay';
 document.getElementById('play').textContent = testing ? 'Play' : 'Play again';
 document.getElementById('play').onclick = () => fireworks.start({type:'click'}, testing ? select.value || 'random' : undefined);
-document.getElementById('sound').onchange = event => fireworks.setSoundEnabled(event.target.checked);
+const sound = document.getElementById('sound');
+sound.checked = celebrationOptions.get('sound') !== '0';
+sound.onchange = event => fireworks.setSoundEnabled(event.target.checked);
 document.getElementById('close').onclick = () => { panel.hidden = true; };
 document.addEventListener('keydown', event => { if (event.key.toLowerCase() === 'p' && event.target.tagName !== 'SELECT') panel.hidden = !panel.hidden; if (event.key === 'Escape') panel.hidden = true; });
 };

@@ -6,6 +6,20 @@ const { Settings, DEFAULTS } = require('../../src/settings');
 
 const tmp = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'be-')), 'settings.json');
 
+test('celebration audio muting defaults off and remembers either choice', () => {
+  const file = tmp();
+  fs.writeFileSync(file, JSON.stringify({ celebrationAnimations: true }));
+  const settings = new Settings(file);
+  assert.equal(settings.data.celebrationAudioOff, false);
+  for (const enabled of [true, false]) {
+    settings.patch({ celebrationAudioOff: enabled });
+    settings.flush();
+    const restored = new Settings(file);
+    assert.equal(restored.data.celebrationAudioOff, enabled);
+    assert.equal(restored.data.celebrationAnimations, true);
+  }
+});
+
 test('Helpful hints turn off after the first session, then honour manual re-enabling', () => {
   for (const saved of [{}, { hideHints:false }, { hideHints:true }]) {
     const file=tmp(); fs.writeFileSync(file,JSON.stringify(saved));

@@ -993,6 +993,7 @@ function createApp(opts) {
     if (r === experiments.fireworks) {
       const url = new URL(r.url);
       url.searchParams.set('animations', settings.data.celebrationAnimations ? '1' : '0');
+      url.searchParams.set('sound', settings.data.celebrationAudioOff ? '0' : '1');
       url.searchParams.set('trigger', celebrationTrigger === 'completion' ? 'completion' : 'preview');
       url.searchParams.set('chooser', celebrationTrigger === 'test' ? '1' : '0');
       url.searchParams.set('run', String(++celebrationSequence));
