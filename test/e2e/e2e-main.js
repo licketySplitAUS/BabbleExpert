@@ -199,7 +199,7 @@ app.whenReady().then(async () => {
   ok(await until(async () => (await grid()).includes('delta')), '...and submits it to Babble');
   ok(await until(async () => (await bg()) === 'rgb(151, 204, 50)'), 'visible Lickety Add shows the submission result');
   ok(await until(async () => (await views.res.webContents.executeJavaScript(`document.title`)) === 'Puzzle celebration'), 'finishing the final word automatically opens a celebration in the right pane');
-  ok(await views.res.webContents.executeJavaScript(`document.getElementById('sky').dataset.running === 'true'`), 'the 60-second fireworks celebration starts automatically');
+  ok(await until(() => views.res.webContents.executeJavaScript(`document.getElementById('sky').dataset.running === 'true'`)), 'the 60-second fireworks celebration starts automatically');
   ok(await until(async () => await inBabble(`!!document.getElementById('babble-expert-fireworks')`) && await inClues(`!!document.getElementById('babble-expert-fireworks')`)), 'the celebration also overlays the existing Babble and Clues pages');
   const chosenEffect = await views.res.webContents.executeJavaScript(`document.getElementById('sky').dataset.effect`);
   ok(await inBabble(`document.getElementById('babble-expert-fireworks').dataset.effect`) === chosenEffect && await inClues(`document.getElementById('babble-expert-fireworks').dataset.effect`) === chosenEffect, 'all three Expert panes use the same randomly selected celebration');
