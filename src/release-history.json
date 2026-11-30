@@ -1,5 +1,9 @@
 [
   {
+    "version": "6.0.0",
+    "body": "## What's new in Babble Expert 6.0.0\n\nPlayBabble loads in Babble Expert again after the game moved servers. You may need to sign in to PlayBabble again after updating.\n\nThe installed version is **V6.0.0.0**.\n"
+  },
+  {
     "version": "5.0.0",
     "body": "## What's new in Babble Expert 5.0.0\n\nChoose **Options → Turn off Audio for Celebrations** to keep the animations and silence the sound. Babble Expert remembers your choice.\n\nThe installed version is **V5.0.0.0**.\n"
   },

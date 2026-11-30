@@ -16,6 +16,7 @@ app.whenReady().then(async () => {
   const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/babble.html'), 'utf8');
   const page = request => {
     const url = new URL(request.url);
+    if (url.hostname === 'playbabble.com') return new Response(null, { status: 301, headers: { location: 'https://www.playbabble.com' + url.pathname + url.search } });
     if (url.pathname === '/return-redirect') return new Response(null, { status: 302, headers: { location: 'http://www.playbabble.com/?redirect=1' } });
     return new Response(url.hostname.includes('playbabble.com') ? fixture : '<html><body>Other site</body></html>', { headers: { 'content-type': 'text/html' } });
   };
@@ -24,7 +25,11 @@ app.whenReady().then(async () => {
   const ctx = createApp({ userDataDir: dir, telemetryPrompt: false, telemetryEndpoint: null, tourPrompt: false,
     urls: { clues: 'https://clues.test/' } });
   const wc = ctx.views.babble.webContents;
-  await until(() => wc.getURL() === 'https://playbabble.com/' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/' && !wc.isLoading());
+  await wc.loadURL('https://playbabble.com/?server-move=1');
+  assert.equal(wc.getURL(), 'https://www.playbabble.com/?server-move=1');
+  await ctx.refreshBabble();
+  await until(() => wc.getURL() === 'https://www.playbabble.com/' && !wc.isLoading());
   await until(() => !ctx.win.webContents.isLoading());
   const build = Menu.buildFromTemplate;
   let options;
@@ -39,15 +44,15 @@ app.whenReady().then(async () => {
     Menu.buildFromTemplate(options);
     console.log('PASS Options builds a valid native Browser tools menu for the open panes');
   } finally { Menu.buildFromTemplate = build; }
-  await ses.cookies.set({ url: 'https://playbabble.com/', name: 'login-test', value: 'kept' });
+  await ses.cookies.set({ url: 'https://www.playbabble.com/', name: 'login-test', value: 'kept' });
   await wc.executeJavaScript(`location.href='http://www.ironsudoku.com/'`);
   await until(() => wc.getURL() === 'http://www.ironsudoku.com/' && !wc.isLoading());
   await wc.executeJavaScript(`document.body.innerHTML='<a id="back" href="http://www.playbabble.com/?return=1#game">Babble</a>';document.getElementById('back').click()`);
-  await until(() => wc.getURL() === 'https://playbabble.com/?return=1#game' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/?return=1#game' && !wc.isLoading());
   assert.match(await wc.executeJavaScript('document.cookie'), /login-test=kept/);
   console.log('PASS Sudoku return uses canonical Babble address and retains host-only login cookie');
   await ctx.views.clues.webContents.executeJavaScript(`window.open('http://www.playbabble.com/?popup=1')`);
-  await until(() => wc.getURL() === 'https://playbabble.com/?popup=1' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/?popup=1' && !wc.isLoading());
   console.log('PASS Babble popup from another pane returns to the existing Babble session');
 
   let response = 0;
@@ -56,9 +61,9 @@ app.whenReady().then(async () => {
     win: ctx.win, dialog, status: () => {} })[0].submenu;
   const click = prefix => menu().find(item => item.label?.startsWith(prefix)).click();
   await click('Back');
-  await until(() => wc.getURL() === 'https://playbabble.com/?return=1#game' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/?return=1#game' && !wc.isLoading());
   await click('Forward');
-  await until(() => wc.getURL() === 'https://playbabble.com/?popup=1' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/?popup=1' && !wc.isLoading());
   console.log('PASS Back and Forward navigate the selected pane');
   await wc.executeJavaScript(`localStorage.setItem('saved','yes'); sessionStorage.setItem('draft','yes')`);
   await ses.cookies.set({ url: 'https://clues.test/', name: 'unrelated', value: 'keep' });
@@ -67,7 +72,7 @@ app.whenReady().then(async () => {
   assert.equal(await wc.executeJavaScript(`localStorage.getItem('saved')`), 'yes');
   await click('Reload current page ignoring');
   await until(() => !wc.isLoading());
-  assert.equal(wc.getURL(), 'https://playbabble.com/?popup=1');
+  assert.equal(wc.getURL(), 'https://www.playbabble.com/?popup=1');
   await click('Reset');
   assert.equal((await ses.cookies.get({ name: 'login-test' })).length, 1);
   response = 1;
@@ -78,9 +83,9 @@ app.whenReady().then(async () => {
   assert.equal(await wc.executeJavaScript(`localStorage.getItem('saved')`), null);
   assert.equal(await wc.executeJavaScript(`sessionStorage.getItem('draft')`), null);
   await click('Return');
-  await until(() => wc.getURL() === 'https://playbabble.com/' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/' && !wc.isLoading());
   await wc.executeJavaScript(`location.href='https://www.ironsudoku.com/return-redirect'`);
-  await until(() => wc.getURL() === 'https://playbabble.com/?redirect=1' && !wc.isLoading());
+  await until(() => wc.getURL() === 'https://www.playbabble.com/?redirect=1' && !wc.isLoading());
   console.log('PASS redirected Babble links also use the canonical address');
   console.log('PASS cache clearing keeps login; confirmed reset clears only the selected site; reload and return work');
   app.exit(0);

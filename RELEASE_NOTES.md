@@ -1,5 +1,5 @@
-## What's new in Babble Expert 5.0.0
+## What's new in Babble Expert 6.0.0
 
-Choose **Options → Turn off Audio for Celebrations** to keep the animations and silence the sound. Babble Expert remembers your choice.
+PlayBabble loads in Babble Expert again after the game moved servers. You may need to sign in to PlayBabble again after updating.
 
-The installed version is **V5.0.0.0**.
+The installed version is **V6.0.0.0**.

@@ -11,7 +11,7 @@ test('Options exposes the browser tools supplied by the app', () => {
 });
 
 test('Babble links use the existing HTTPS hostname and retain the destination', () => {
-  assert.equal(canonicalBabbleUrl('http://www.playbabble.com/log_in?return_url=%2F#here'), 'https://playbabble.com/log_in?return_url=%2F#here');
+  assert.equal(canonicalBabbleUrl('http://www.playbabble.com/log_in?return_url=%2F#here'), 'https://www.playbabble.com/log_in?return_url=%2F#here');
   for (const url of ['https://playbabble.com.evil.test/', 'https://ironsudoku.com/', 'file:///playbabble.com', 'https://www.playbabble.com:444/', 'invalid']) assert.equal(canonicalBabbleUrl(url), url);
 });
 

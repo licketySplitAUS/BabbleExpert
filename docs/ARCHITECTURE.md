@@ -32,7 +32,7 @@ The toolbar renderer uses packaged HTML/CSS/JS in [`src/ui`](../src/ui). Native 
 
 All windows/views use sandboxing, context isolation and disabled Node integration. Packaged preloads expose named `contextBridge` operations. [`src/local-window.js`](../src/local-window.js) checks the expected web contents, main frame and remembered local document URL before accepting local IPC. Remote IPC checks the expected pane, top frame and allowed document host. Auxiliary navigation/window creation is denied unless a feature explicitly allows it. A host check alone is not a substitute for sender/frame checks.
 
-Babble and Clues use `persist:babble`; Resources uses `persist:resources`. These cookies are separate from Chrome/Edge and Expert does not save passwords. [`src/browser-tools.js`](../src/browser-tools.js) separates HTTP cache clearing from confirmed site-data/login reset. PlayBabble navigation is canonicalized to `https://playbabble.com` to preserve host-specific login behaviour.
+Babble and Clues use `persist:babble`; Resources uses `persist:resources`. These cookies are separate from Chrome/Edge and Expert does not save passwords. [`src/browser-tools.js`](../src/browser-tools.js) separates HTTP cache clearing from confirmed site-data/login reset. PlayBabble navigation is canonicalized to `https://www.playbabble.com` to preserve host-specific login behaviour.
 
 ## Startup and shutdown
 

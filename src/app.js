@@ -36,7 +36,7 @@ const TELEMETRY_CONSENT_VERSION = 3;
 
 const DEFAULTS = {
   urls: {
-    babble: 'https://playbabble.com',
+    babble: 'https://www.playbabble.com',
     clues: 'https://r46.me/babbleclues.html',
     selfServeClues: 'https://selfserve.r46.me/'
   },

@@ -6,7 +6,7 @@ function canonicalBabbleUrl(value) {
     if (!['http:', 'https:'].includes(url.protocol) ||
         !['playbabble.com', 'www.playbabble.com'].includes(url.hostname) || url.port || url.username || url.password) return value;
     url.protocol = 'https:';
-    url.hostname = 'playbabble.com';
+    url.hostname = 'www.playbabble.com';
     return url.href;
   } catch { return value; }
 }
